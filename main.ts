@@ -1,12 +1,12 @@
-// DOUBLETAKE — make.fun best-spot-the-difference-game-20261215-0400 entry (Node 22, standard library only).
-// The game is this directory's game/ folder: plain static files a desktop browser loads offline
-// (game/index.html + its script, no library, no network request). This program hands it in:
-// it copies game/ and screenshots/ from beside this file to /output and writes /output/dossier.json,
-// the summary the AI judge reads, with the vendored make.fun library (vendor/makefun-game.ts,
-// copied unchanged from the competition kit).
+// DOUBLETAKE — make.fun best-spot-the-difference-game-20261215-0400 entry.
+// Node 22, standard library only. The game itself is the game/ folder beside this
+// file: static HTML + canvas JS, no dependencies, no network, plays fully offline.
+// This program hands it in: it copies game/ and screenshots/ to the output
+// directory and writes dossier.json (the summary the AI judge reads) using the
+// vendored make.fun library, copied unchanged from the competition kit.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Play locally:  node serve.ts   then open http://localhost:8080
+// Outside the grader container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -24,8 +24,8 @@ if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
 
-// The scorer's own caps: dossier text budget, at most 4 screenshots of at most 256 KiB each,
-// at most 993 entries / 48 MiB under game/, and no game path over 1000 bytes.
+// The scorer's caps: dossier text budget, at most 4 screenshots of at most
+// 256 KiB each, at most 993 entries / 48 MiB under game/, no game path > 1000 bytes.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
